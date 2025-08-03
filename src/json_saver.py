@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 from src.abstract_saver import AbstractSaver
 
 
@@ -28,7 +29,7 @@ class JSONSaver(AbstractSaver):
 
         # Создаем файл, если не существует
         if not self.__filepath.exists():
-            with open(self.__filepath, 'w') as f:
+            with open(self.__filepath, "w") as f:
                 json.dump([], f)
 
     def __read_file(self) -> list:
@@ -36,7 +37,7 @@ class JSONSaver(AbstractSaver):
         Приватный метод для чтения данных из файла.
         """
         try:
-            with open(self.__filepath, 'r', encoding='utf-8') as f:
+            with open(self.__filepath, "r", encoding="utf-8") as f:
                 return json.load(f)
         except (FileNotFoundError, json.JSONDecodeError):
             return []
@@ -49,7 +50,7 @@ class JSONSaver(AbstractSaver):
         Приватный метод для записи данных в файл.
         """
         try:
-            with open(self.__filepath, 'w', encoding='utf-8') as f:
+            with open(self.__filepath, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=4, ensure_ascii=False)
         except Exception as e:
             print(f"Ошибка при записи в файл: {e}")
@@ -70,14 +71,11 @@ class JSONSaver(AbstractSaver):
             "title": vacancy.title,
             "url": vacancy.url,
             "salary": vacancy.salary,
-            "description": vacancy.description
+            "description": vacancy.description,
         }
 
         # Проверяем, есть ли уже такая вакансия (по URL)
-        is_duplicate = any(
-            item["url"] == vacancy.url
-            for item in existing_data
-        )
+        is_duplicate = any(item["url"] == vacancy.url for item in existing_data)
 
         # Если это новая вакансия, добавляем ее
         if not is_duplicate:
@@ -105,7 +103,7 @@ class JSONSaver(AbstractSaver):
                     "title": vacancy.title,
                     "url": vacancy.url,
                     "salary": vacancy.salary,
-                    "description": vacancy.description
+                    "description": vacancy.description,
                 }
                 existing_data.append(vacancy_data)
                 existing_urls.add(vacancy.url)  # Обновляем набор URL

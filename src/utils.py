@@ -1,4 +1,5 @@
 from typing import List
+
 from src.vacancy import Vacancy
 
 
@@ -17,11 +18,9 @@ def filter_vacancies(vacancies: List[Vacancy], keywords: List[str]) -> List[Vaca
         return vacancies
 
     return [
-        v for v in vacancies
-        if any(
-            kw.lower() in (v.description or "").lower()
-            for kw in keywords
-        )
+        v
+        for v in vacancies
+        if any(kw.lower() in (v.description or "").lower() for kw in keywords)
     ]
 
 
@@ -62,9 +61,11 @@ def print_vacancies(vacancies: List[Vacancy]) -> None:
     for i, v in enumerate(vacancies, 1):
         salary_from = v.salary["from"] if v.salary["from"] != 0 else "не указано"
         salary_to = v.salary["to"] if v.salary["to"] != 0 else "не указано"
-        currency = v.salary['currency']
+        currency = v.salary["currency"]
 
         print(f"{i}. {v.title}")
         print(f"   Зарплата: {salary_from} - {salary_to} {currency}")
-        print(f"   Описание: {v.description[:100]}{'...' if len(v.description) > 100 else ''}")
+        print(
+            f"   Описание: {v.description[:100]}{'...' if len(v.description) > 100 else ''}"
+        )
         print(f"   Ссылка: {v.url}\n")

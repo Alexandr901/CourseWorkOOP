@@ -15,7 +15,7 @@ class Vacancy:
         cast_to_object_list: Классовый метод для преобразования JSON в объекты
     """
 
-    __slots__ = ('__title', '__url', '__salary', '__description')
+    __slots__ = ("__title", "__url", "__salary", "__description")
 
     def __init__(self, title: str, url: str, salary: dict, description: str):
         """
@@ -49,7 +49,7 @@ class Vacancy:
         return {
             "from": salary.get("from") or 0,
             "to": salary.get("to") or 0,
-            "currency": salary.get("currency", "не указана")
+            "currency": salary.get("currency", "не указана"),
         }
 
     def __repr__(self):
@@ -109,7 +109,7 @@ class Vacancy:
                 title=item.get("name", ""),
                 url=item.get("alternate_url", ""),
                 salary=item.get("salary"),
-                description=item.get("snippet", {}).get("requirement", "")
+                description=item.get("snippet", {}).get("requirement", ""),
             )
             vacancies.append(vacancy)
         return vacancies

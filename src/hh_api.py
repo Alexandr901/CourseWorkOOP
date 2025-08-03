@@ -1,4 +1,5 @@
 import requests
+
 from src.abstract_api import AbstractAPI
 
 
@@ -46,11 +47,7 @@ class HeadHunterAPI(AbstractAPI):
         Returns:
             list[dict]: Список вакансий в формате JSON
         """
-        params = {
-            "text": search_query,
-            "area": 113,
-            "per_page": self.__per_page
-        }
+        params = {"text": search_query, "area": 113, "per_page": self.__per_page}
         try:
             data = self.__connect(params)
             return data.get("items", [])

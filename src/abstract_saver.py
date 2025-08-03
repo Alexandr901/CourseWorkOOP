@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 
+
 class AbstractSaver(ABC):
     """
     Абстрактный класс для работы с хранилищами данных.
