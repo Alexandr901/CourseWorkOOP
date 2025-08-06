@@ -18,6 +18,7 @@ class HeadHunterAPI(AbstractAPI):
 
     def __init__(self):
         """Инициализирует экземпляр класса с параметрами по умолчанию."""
+        self._HeadHunterAPI__per_page = None
         self.__per_page = 100
 
     def __connect(self, params: dict) -> dict:
