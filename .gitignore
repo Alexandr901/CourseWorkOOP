@@ -15,7 +15,7 @@ data/*
 !data/.gitkeep
 
 # Отчеты тестирования
-htmlcov/
+# htmlcov/
 .coverage
 
 # Системные файлы
